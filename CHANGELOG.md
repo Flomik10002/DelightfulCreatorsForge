@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.3
+
+- Fixed the Create dependency range: the mod now requires the publicly available Create 6.0.10 instead of the unavailable 6.0.11.
+- Rebuilt and verified the mod against Create 6.0.10 for Minecraft 1.21.1 NeoForge.
+
 ## 1.2.2
 
 - Fixed crashes while opening the world creation screen in modpacks containing unsupported Farmer's Delight Cooking Pot recipes.

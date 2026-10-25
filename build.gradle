@@ -127,8 +127,16 @@ dependencies {
     // Example project dependency using a sister or child project:
     // implementation project(":myproject")
 
-    // Create (Gradle module metadata pulls in Registrate/Ponder/Flywheel transitively)
-    implementation "com.simibubi.create:create-${minecraft_version}:${create_version}"
+    // Create 6.0.10's published POM also lists optional integrations (FTB Chunks,
+    // JourneyMap, CC:Tweaked, etc.) as ordinary runtime dependencies. Resolve the
+    // core runtime explicitly so development builds do not require those mods.
+    implementation("com.simibubi.create:create-${minecraft_version}:${create_version}") {
+        transitive = false
+    }
+    implementation "com.tterrag.registrate:Registrate:MC1.21-1.3.0+67"
+    implementation "net.createmod.ponder:ponder-neoforge:1.0.82+mc1.21.1"
+    implementation "dev.engine-room.flywheel:flywheel-neoforge-1.21.1:1.0.6"
+    runtimeOnly "dev.engine-room.vanillin:vanillin-neoforge-1.21.1:1.1.3-41"
 
     // Farmer's Delight
     implementation "maven.modrinth:farmers-delight:${minecraft_version}-${farmersdelight_version}"
